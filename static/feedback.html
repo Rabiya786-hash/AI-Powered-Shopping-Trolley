@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+    <link rel="stylesheet" href="feedback.css">
+</head>
+<body>
+    <div class="feedback-container">
+        <h1>💬 We’d Love Your Feedback! 😊</h1>
+        <p>Your opinion matters to us! Let us know how we did.</p>
+
+        <form>
+            <!-- Interactive Star Rating -->
+            <label for="rating">⭐ Rate Your Shopping Experience:</label>
+            <div class="stars" id="starContainer">
+                <span class="star" data-value="1">☆</span>
+                <span class="star" data-value="2">☆</span>
+                <span class="star" data-value="3">☆</span>
+                <span class="star" data-value="4">☆</span>
+                <span class="star" data-value="5">☆</span>
+            </div>
+
+            <!-- Hidden Input to Store Rating -->
+            <input type="hidden" id="ratingValue" name="rating" value="0">
+
+            <!-- Dropdown for shopping experience -->
+            <label for="experience">🛒 How was your shopping experience?</label>
+            <select id="experience" name="experience">
+                <option value="amazing">😍 Amazing!</option>
+                <option value="good">😊 Good</option>
+                <option value="average">😐 It was okay</option>
+                <option value="bad">😔 Not great</option>
+            </select>
+
+            <!-- Suggestions Box -->
+            <label for="suggestions">💡 Any suggestions for us?</label>
+            <textarea id="suggestions" name="suggestions" placeholder="Type your feedback here..."></textarea>
+
+            <button type="submit" id="submitFeedback">✅ Submit Feedback</button>
+
+
+            <div class="back-button-container">
+                <a href="/templates/verify_payment.html" class="back-button"> Back </a>
+                </button>
+              </div>
+        </form>
+    </div>
+
+    <script src="feedback.js"></script>  <!-- JavaScript for star interactions -->
+    <script src="/static/session_check.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Payment</title>
+    <link rel="stylesheet" href="qr_payment.css"> <!-- Link to CSS -->
+
+    <!-- Load QR Code Generator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+</head>
+<body>
+    <div class="qr-popup">
+        <div class="qr-content">
+            <h2>Total Amount to Pay</h2>
+            <p id="totalAmount">Loading...</p>
+
+            <!-- This is where the QR Code will be generated -->
+            <div id="qrContainer"></div>
+
+            <button id="closeQR">Close</button>
+            <button id="confirmPaymentBtn" >Payment Confirmed?</button>
+        </div>
+    </div>
+
+    <script src="qr_payment.js" defer></script> <!-- Ensure script loads after page -->
+    <script src="/static/session_check.js"></script>
+
+</body>
+</html>

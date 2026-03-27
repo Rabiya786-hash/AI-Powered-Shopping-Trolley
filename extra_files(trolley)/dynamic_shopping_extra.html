@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <script src="dynamic_shopping.js" defer></script>
+    <link rel="stylesheet" href="dynamic_shopping.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="shopping-cart-title">Shopping Cart</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr.no</th>
+                    <th>Item Name</th>
+                    <th>Quantity</th>
+                    <th>Discount</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody id="cartTable"></tbody>
+        </table>
+        <div class="total">Total: <span id="totalAmount">0 Rs</span></div>
+
+        <!-- Note for Cash Payment -->
+        <div class="cash-note">
+            For cash payment, please proceed to the checkout counter with your trolley.
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button onclick="stopDetection()" class="finish">🛑 Finish Shopping</button>
+            <button class="confirm-cash" onclick="window.location.href='cash_payment_popup.html'">💰 Confirm Cash Payment</button>
+            <button class="proceed" onclick="window.location.href='qr_payment.html'" id="onlinePay">➡️ Proceed to Pay</button>
+            <button class="cancel" id="cancelShopping" onclick="window.location.href='index.html'">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        function stopDetection() {
+            fetch('/stop_detection')
+                .then(response => response.text())
+                .then(data => {
+                    console.log(data);
+                })
+                .catch(error => console.error("Error stopping detection:", error));
+        }
+    </script>
+    <script src="popup.js"></script>
+</body>
+</html>

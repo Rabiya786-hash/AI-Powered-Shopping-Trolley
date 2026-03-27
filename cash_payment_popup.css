@@ -1,0 +1,74 @@
+/* cash_payment_popup.css */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.6); /* Semi-transparent dark overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  
+  .popup-container {
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    text-align: center;
+  }
+  
+  .popup-container h2 {
+    margin-bottom: 15px;
+    color: #333;
+    font-size: 24px;
+  }
+  
+  .popup-container input[type="password"],
+  .popup-container input[type="email"] {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+  }
+  
+  .popup-container button {
+    padding: 10px 15px;
+    margin: 10px 5px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+  }
+  
+  /* Button Colors */
+  .popup-container button:nth-of-type(1) {
+    background-color: #27ae60;  /* Confirm PIN */
+    color: #fff;
+  }
+  
+  .popup-container button:nth-of-type(2) {
+    background-color: #e74c3c;  /* Cancel */
+    color: #fff;
+  }
+  
+  .popup-container button:nth-of-type(3) {
+    background-color: #3498db;  /* Send Receipt */
+    color: #fff;
+  }
+  
+  .popup-container button:nth-of-type(4) {
+    background-color: #f39c12;  /* Print Receipt */
+    color: #fff;
+  }
+  
+  .popup-container button:hover {
+    opacity: 0.9;
+  }
+  

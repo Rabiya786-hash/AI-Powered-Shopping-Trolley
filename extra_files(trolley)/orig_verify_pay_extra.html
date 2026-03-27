@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bill Receipt</title>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let timeLeft = 20; // Start from 20 seconds
+    const countdownElement = document.getElementById("countdown");
+
+    function updateCountdown() {
+        timeLeft--;
+        countdownElement.textContent = timeLeft;
+        if (timeLeft <= 0) {
+            window.location.assign("http://" + window.location.hostname + ":5000/index.html");
+        }
+    }
+
+    setInterval(updateCountdown, 1000); // Update every second
+});
+</script>
+  
+
+</head>
+<body>
+
+    <div id="countdown-banner" class="countdown-banner">
+        You will be redirected to the home page in <span id="countdown">20</span> seconds...
+    </div>
+
+
+  <div class="container">
+    <h1>🧾🎀"Wrapped with Care – Your Shopping Summary! 🎈🛍️"</h1>
+    <p class="thank-you">Your payment has been Completed! Hope you receive the bill receipt soon. 💌</p>
+    <p class="goodbye">Thank you for shopping with <strong>AI Shopping Trolley</strong>. We look forward to seeing you again! 😊</p>
+
+    <!-- Important Note -->
+    <p class="important-note">
+      ⚠️ **If you do not receive the bill within a few minutes, kindly visit the checkout counter or staff for assistance.**
+    </p>
+
+    <div class="animated-wave"></div>
+
+    <footer>
+      <div class="support-info">
+      
+<p>📩 Contact Support: <strong>support@aishoppingtrolley.com</strong></p>
+<p>📞 Call Us: <strong>+1-800-123-4567</strong></p>
+<p>
+  ⭐ Share your experience:
+  <a href="/static/feedback.html" class="feedback-link">Give Feedback</a>
+</p>
+
+          
+       
+      </div>
+      <p>❤️ Powered by AI Shopping Trolley</p>
+    </footer>
+  </div>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: linear-gradient(120deg, #fbc2eb, #a18cd1);
+      overflow: hidden;
+    }
+
+    /* 🚀 Countdown Banner Styling */
+.countdown-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #ffcc00;
+    color: #000;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 10px;
+    text-align: center;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 1s ease-in-out;
+}
+
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      max-width: 500px;
+      width: 85%;
+      position: relative;
+      animation: slideUp 1s ease-in-out;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #5a189a;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 12px;
+    }
+
+    .important-note {
+      font-size: 14px;
+      font-weight: bold;
+      color: #d9534f;
+      background: #fff3cd;
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #f5c6cb;
+      display: inline-block;
+    }
+
+    .support-info {
+      text-align: left;
+      margin: 10px auto;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .support-info p {
+      margin: 3px 0;
+      font-size: 14px;
+      color: #555;
+    }
+
+    footer {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #555;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 8px;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    footer p {
+      margin: 4px 0;
+    }
+
+    footer a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .animated-wave {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: url('https://i.ibb.co/6bVX2X4/wave.png') repeat-x;
+      background-size: contain;
+      animation: waveMove 5s infinite linear;
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    @keyframes waveMove {
+      0% { background-position-x: 0; }
+      100% { background-position-x: -200px; }
+    }
+  </style>
+</body>
+</html>

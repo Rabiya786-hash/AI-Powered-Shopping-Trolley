@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Animated Background */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, #00ffcc, #4400ff, #220066);
+    animation: animateBg 10s infinite alternate ease-in-out;
+    z-index: -1;
+}
+
+@keyframes animateBg {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Hero Section */
+.hero-container {
+    text-align: center;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+/* Title */
+.hero-title {
+    font-size: 42px;
+    font-weight: bold;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+    margin-bottom: 10px;
+    animation: easeInOutEffect 3s infinite ease-in-out;
+}
+
+/* Smooth Ease-In-Out Effect */
+@keyframes easeInOutEffect {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 12px rgba(255, 255, 255, 0.6); }
+    50% { transform: scale(1.05); text-shadow: 0 0 20px rgba(255, 255, 255, 0.9); }
+}
+
+
+/* Animated Gradient Text */
+/* .hero-title span {
+    background: linear-gradient(45deg, #ffd700, #ff8c00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(255, 215, 0, 0.8), 0 0 20px rgba(255, 140, 0, 0.6);
+} */
+.hero-title span {
+    color: #FFFFFF; /* Pure White for max contrast */
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 
+                 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+
+
+/* Subtitle */
+.hero-subtitle {
+    font-size: 20px;
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+/* Button */
+.btn {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    background: linear-gradient(45deg, #ffcc00, #ff6600);
+    color: white;
+    box-shadow: 0px 0px 15px rgba(255, 165, 0, 0.7);
+}
+
+/* Button Hover Effects */
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0px 0px 25px rgba(255, 165, 0, 1);
+}
+
+/* Fade In Animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* Tagline Style */
+.hero-tagline {
+    font-size: 22px;
+    color: #320025;  /* Golden yellow for contrast */
+    margin-bottom: 25px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 255, 72, 0.8);
+    height: 30px; /* Prevents layout shift */
+}

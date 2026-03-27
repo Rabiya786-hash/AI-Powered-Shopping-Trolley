@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Options</title>
+    <link rel="stylesheet" href="popup.css"> <!-- Link to CSS -->
+</head>
+<body>
+    <div class="popup" id="paymentPopup">
+        <div class="popup-content">
+            <h2>Choose Payment Method</h2>
+            <button id="onlinePay" >Pay Online</button>
+
+            <script>
+                function redirectToQR() {
+                    let totalBillAmount = localStorage.getItem("totalBill") || "0"; // Get stored total
+                    window.location.href = `qr_payment.html?bill=${totalBillAmount}`; // Pass amount in URL
+                }
+            </script>
+                        <button id="offlinePay">Pay Offline</button>
+            <button id="closePopup">Cancel</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script> <!-- Link to JS -->
+</body>
+</html>

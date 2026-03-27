@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <script src="dynamic_shopping.js" defer></script>
+    <link rel="stylesheet" href="dynamic_shopping.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="shopping-cart-title">Shopping Cart</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sr.no</th>
+                    <th>Item Name</th>
+                    <th>Quantity</th>
+                    <th>Discount</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody id="cartTable"></tbody>
+        </table>
+        <div class="total">Total: <span id="totalAmount">0 Rs</span></div>
+
+        <!-- Note for Cash Payment -->
+        <div class="cash-note">
+            For cash payment, please proceed to the checkout counter with your trolley.
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <!-- When Finish Shopping is clicked, prompt for confirmation -->
+            <button onclick="confirmFinish()" class="finish">🛑 Finish Shopping</button>
+            <button class="confirm-cash" onclick="window.location.href='cash_payment_popup.html'">💰 Confirm Cash Payment</button>
+            <button class="proceed" onclick="window.location.href='qr_payment.html'" id="onlinePay">➡️ Proceed to Pay</button>
+        </div>
+    </div>
+   <script>
+    function confirmFinish() {
+        if (confirm("Are you sure you want to finish shopping? You cannot undo this action, and no more items can be added to your current bill.")) {
+            // Call the stop detection endpoint
+            fetch('/stop_detection')
+                .then(response => response.text())
+                .then(data => {
+                    console.log(data);
+                    
+                    // Display a persistent message for monitoring mode
+                    let monitorMessage = document.createElement("div");
+                    monitorMessage.id = "monitoring-mode-message";
+                    monitorMessage.style.position = "fixed";
+                    monitorMessage.style.bottom = "20px";
+                    monitorMessage.style.left = "50%";
+                    monitorMessage.style.transform = "translateX(-50%)";
+                    monitorMessage.style.background = "#f1c40f";  // Bright Yellow
+                    monitorMessage.style.color = "#000";  // Black text for contrast
+
+                    monitorMessage.style.padding = "10px 20px";
+                    monitorMessage.style.borderRadius = "5px";
+                    monitorMessage.style.fontSize = "16px";
+                    monitorMessage.style.fontWeight = "bold";
+                    monitorMessage.innerHTML = "🚨 Monitoring Mode: No more items can be added! Complete your payment to continue.";
+                    
+                    // Remove any existing message before adding a new one
+                    let existingMessage = document.getElementById("monitoring-mode-message");
+                    if (existingMessage) {
+                        existingMessage.remove();
+                    }
+    
+                    document.body.appendChild(monitorMessage);
+                })
+                .catch(error => {
+                    console.error("Error stopping detection:", error);
+                    
+                    // Show an error message to the user
+                    alert("⚠️ Error: Unable to pause detection. Please try again.");
+                });
+        }
+    }
+</script>
+<script src="/static/session_check.js"></script>
+
+</body>
+</html>

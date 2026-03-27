@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ Secure Payment Verification</title>
+    <link rel="stylesheet" href="pay.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🔐 Payment Verification</h2>
+    <p class="note">Enter your transaction ID and email to receive your bill receipt.</p>
+
+    <form id="paymentForm" method="POST">
+        <label for="transaction_id">🆔 Transaction ID:</label>
+        <input type="text" id="transaction_id" name="transaction_id" required oninput="validateForm()" placeholder="Enter transaction ID...">
+        
+        <label for="email">📩 Email:</label>
+        <input type="email" id="email" name="email" required oninput="validateForm()" placeholder="Enter your email...">
+        
+        <button type="submit" id="confirm_button" disabled>💸 Confirm & Proceed</button>
+    </form>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const form = document.getElementById("paymentForm");
+      form.action = "http://" + window.location.hostname + ":5001/verify";
+    });
+  </script>
+  
+
+<script src="pay.js"></script>
+<script src="/static/session_check.js"></script>
+
+
+
+
+</body>
+</html>

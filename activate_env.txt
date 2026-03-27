@@ -1,0 +1,2 @@
+Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+PS F:\Trolley_Project> venv\Scripts\activate

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cash Payment Verification</title>
+  <link rel="stylesheet" href="cash_payment_popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <h2>Admin Verification</h2>
+    <input type="password" id="adminPinInput" placeholder="Enter Admin PIN">
+    <button onclick="verifyPin()">Confirm</button>
+    <button onclick="window.location.href='dynamic_shopping.html'">Cancel</button>
+    
+    <!-- This section appears only after correct PIN -->
+    <div id="emailSection" style="display: none;">
+      <h3>Enter Customer Email</h3>
+      <input type="email" id="customerEmail" placeholder="Enter Email">
+      <button onclick="sendReceipt()">Send Receipt</button>
+      <button onclick="printReceipt()">Print Receipt</button>
+    </div>
+  </div>
+  <script src="cash_payment_popup.js"></script>
+  <script src="/static/session_check.js"></script>
+
+</body>
+</html>

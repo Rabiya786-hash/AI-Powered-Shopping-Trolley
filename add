@@ -1,0 +1,64 @@
+addItem("Apple", 2, 10, 5.00);
+addItem("Banana", 3, 5, 2.50);
+addItem("Mango", 1, 15, 8.00);
+addItem("Orange", 4, 0, 3.00);
+addItem("Grapes", 2, 20, 6.00);
+
+removeItem(2); // Removes Mango
+removeItem(0); // Removes Apple
+removeItem(3); // Check behavior when removing last item in list
+
+document.addEventListener("DOMContentLoaded", function () {
+    const cartTable = document.getElementById("cartTable");
+    const totalAmountElement = document.getElementById("totalAmount");
+    const finishShoppingButton = document.getElementById("finishedShopping");
+
+    let cart = [];
+
+    function updateCart() {
+        cartTable.innerHTML = "";
+        let totalAmount = 0;
+
+        cart.forEach((item, index) => {
+            const row = document.createElement("tr");
+            row.innerHTML = `
+                <td>${index + 1}</td>
+                <td>${item.name}</td>
+                <td>${item.quantity}</td>
+                <td>${item.discount}%</td>
+                <td>${item.price.toFixed(2)} Rs</td>
+                <td><button onclick="removeItem(${index})">Remove</button></td>
+            `;
+            cartTable.appendChild(row);
+            totalAmount += (item.price * item.quantity) * (1 - item.discount / 100);
+        });
+
+        totalAmount = totalAmount.toFixed(2);
+        totalAmountElement.textContent = totalAmount + " Rs";
+
+        // **Store total bill in localStorage**
+        localStorage.setItem("totalBill", totalAmount);
+    }
+
+    function addItem(name, quantity, discount, price) {
+        cart.push({ name, quantity, discount, price });
+        updateCart();
+    }
+
+    function removeItem(index) {
+        cart.splice(index, 1);
+        updateCart();
+    }
+
+    finishShoppingButton.addEventListener("click", function () {
+        let totalAmount = parseFloat(totalAmountElement.textContent);
+        if (totalAmount > 0) {
+            window.open(`popup.html`, "_blank", "width=400,height=400");
+        } else {
+            alert("Your cart is empty!");
+        }
+    });
+
+    window.addItem = addItem;
+});
+//shopping.js
