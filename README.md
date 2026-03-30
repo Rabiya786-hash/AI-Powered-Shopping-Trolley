@@ -172,9 +172,9 @@ http://<your-laptop-ip>:5000/index.html
 
 ## 👩‍💻 Team Members
 
-* **Rabiya Gavandi**
+* [**Rabiya Gavandi**](https://github.com/Rabiya786-hash)
 * **Saniya Shaikh**
-* **Sadiya Bhokare**
+* [**Sadiya Bhokare**](https://github.com/sadiyabhokare)
 * **Saniya Tamboli**
 
 ---
